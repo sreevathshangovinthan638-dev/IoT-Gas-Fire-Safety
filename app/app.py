@@ -63,7 +63,7 @@ if farm:
     control = st.radio("Simulated pump", ["Auto", "On", "Off"], horizontal=True)
 else:
     control = st.radio("Ventilation animation", ["Auto", "On", "Off"], horizontal=True)
-live = st.toggle("Read localhost MQTT · " + topic)
+live = False if PUBLIC else st.toggle("Read localhost MQTT · " + topic)
 broken = st.checkbox("Simulate sensor failure")
 temperature = st.slider("Temperature °C", 0, 100, 28)
 if farm:
@@ -175,7 +175,7 @@ def monitor():
     if live and st.session_state.get("last") != (stamp, stale):
         st.session_state.last = (stamp, stale)
         record = True
-    history(result if record else None)
+    saved=history(result if record else None)
     if farm:
         with closing(sqlite3.connect("events.sqlite3")) as db, db:
             volumes = [

@@ -21,3 +21,7 @@ Created an educational IoT simulation with stale-reading checks, local hazard no
 ## Follow-up verification
 
 Simulated alerts display a local toast and status. The event log includes source, alert and control mode. Tests exercise manual overrides, automatic ventilation, flame, audio widget and notification. No external dispatch or physical control.
+
+## Deployment preparation
+
+[Hosting guide](DEPLOYMENT.md) · Local 390 px browser workflow passed. Cloud verification is tracked separately.
