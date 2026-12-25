@@ -166,9 +166,14 @@ def monitor():
         st.caption(
             "Auto schedules one 5 L cycle below the crop target when rain is under 3 mm. Hot, dry air raises the demo target by two."
         )
+    result["alert"] = result["status"] in ("Watch", "Alarm", "Sensor fault")
+    result["source"] = "MQTT" if live else "simulator"
+    result["control"] = control
+    if result["alert"]:
+        st.toast("Simulated alert · " + result["status"])
     record = st.button("Record reading")
-    if live and st.session_state.get("last") != state.get("sample", ("",))[0]:
-        st.session_state.last = state.get("sample", ("",))[0]
+    if live and st.session_state.get("last") != (stamp, stale):
+        st.session_state.last = (stamp, stale)
         record = True
     history(result if record else None)
     if farm:

@@ -6,7 +6,7 @@ Built locally as a software-only educational simulation.
 
 ## Evidence
 
-1 automated test methods passed locally. Streamlit dashboard opened locally. [Browser capture](app/preview.png).
+2 automated test methods passed locally. Streamlit dashboard opened locally. [Browser capture](app/preview.png).
 
 AppTest covered fault and flame states. Edge logged a reading and displayed the report control.
 
@@ -17,3 +17,7 @@ Physical hardware, MQTT end-to-end, audible playback and external notifications.
 ## Resume description
 
 Created an educational IoT simulation with stale-reading checks, local hazard notifications and downloadable event history.
+
+## Follow-up verification
+
+Simulated alerts display a local toast and status. The event log includes source, alert and control mode. Tests exercise manual overrides, automatic ventilation, flame, audio widget and notification. No external dispatch or physical control.

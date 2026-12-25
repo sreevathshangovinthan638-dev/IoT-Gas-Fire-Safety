@@ -47,3 +47,7 @@ flowchart TD
 Optional simulation input uses a trusted, isolated localhost MQTT broker on port 1883. Publish non-retained JSON to demo/safety every five seconds. Example payload `{"temperature": 26, "gas": 20, "flame": false}`. A reading expires after 15 seconds. The dashboard never publishes actuator commands. There is no physical hardware interface.
 
 See [project status](PROJECT_STATUS.md) for verification boundaries and remaining work.
+
+## Follow-up verification
+
+Simulated alerts display a local toast and status. The event log includes source, alert and control mode. Tests exercise manual overrides, automatic ventilation, flame, audio widget and notification. No external dispatch or physical control.
