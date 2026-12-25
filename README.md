@@ -1,5 +1,7 @@
 # Safety monitor
 
+[GitHub Pages](https://sreevathshangovinthan638-dev.github.io/IoT-Gas-Fire-Safety/) · Redirects to the Python dashboard on Render. Pages publishes on pushes to main.
+
 [Live demo](https://sv638-safety.onrender.com) · [GitHub](https://github.com/sreevathshangovinthan638-dev/IoT-Gas-Fire-Safety) · Verified on 25 December 2026 at 390 px. Use fictional data only. Allow time for a cold start. [Verification](PROJECT_STATUS.md)
 
 Explore fictional hazard signals and sensor faults with a browser-only alarm.
