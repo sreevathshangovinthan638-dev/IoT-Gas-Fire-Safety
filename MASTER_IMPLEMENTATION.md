@@ -1,10 +1,12 @@
 # Safety monitor · master implementation guide
 
+**26 December 2026 · Public runtime** — The public [browser app](pages/index.html) runs on GitHub Pages without Render calls. History stays in the tab. The Python implementation remains available locally for comparison. Render instructions below refer to the previous deployment. Local browser outputs matched Python for 288 cases. Local MQTT stays in the Python implementation.
+
 [Overview](README.md) · [Architecture](#architecture) · [Setup](#local-setup) · [Checks](#checks) · [Release](#release) · [Source map](#source-map)
 
 Explore fictional hazard signals and sensor faults with a browser-only alarm.
 
-**Reference revision** [c79ac51e](https://github.com/sreevathshangovinthan638-dev/IoT-Gas-Fire-Safety/tree/c79ac51effeb1f376ccacb052e94d4940e91cbf5) · Streamlit · Python · Sensor simulator · MQTT
+**Reference revision** [c79ac51e](https://github.com/sreevathshangovinthan638-dev/IoT-Gas-Fire-Safety/tree/c79ac51effeb1f376ccacb052e94d4940e91cbf5) · GitHub Pages · JavaScript · Sensor simulator · MQTT
 
 ## Reproduce the reference
 
@@ -89,7 +91,7 @@ Simulated alerts display a local toast and status. The event log includes source
 ## Release
 
 1. Run the local tests above. [Application CI](.github/workflows/verify-app.yml) and [Pages](.github/workflows/pages.yml) run independently. A successful static deployment alone cannot verify the backend.
-2. The [Pages entry](pages/index.html) redirects to a Streamlit service. Build the CPU image from app/Dockerfile. Check /_stcore/health, submit an event and parse its download. Update the redirect after verifying the destination.
+2. The [Pages entry](pages/index.html) runs directly in the browser. The following Streamlit steps apply only to the legacy fallback. Build the CPU image from app/Dockerfile. Check /_stcore/health, submit an event and parse its download. Update the redirect after verifying the destination.
 3. Follow [deployment settings](DEPLOYMENT.md). Replace original account names and service addresses in a fork. Keep secrets outside Git and use fictional inputs only.
 4. Open [the demo](https://sreevathshangovinthan638-dev.github.io/IoT-Gas-Fire-Safety/) and repeat the walkthrough. If a release fails, redeploy the last passing revision and compatible configuration. Back up data before migrations. Code rollback alone cannot undo database changes.
 

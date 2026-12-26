@@ -5,7 +5,7 @@
 
 [![Checks](https://github.com/sreevathshangovinthan638-dev/IoT-Gas-Fire-Safety/actions/workflows/verify-app.yml/badge.svg)](https://github.com/sreevathshangovinthan638-dev/IoT-Gas-Fire-Safety/actions/workflows/verify-app.yml) [![Pages](https://github.com/sreevathshangovinthan638-dev/IoT-Gas-Fire-Safety/actions/workflows/pages.yml/badge.svg)](https://github.com/sreevathshangovinthan638-dev/IoT-Gas-Fire-Safety/actions/workflows/pages.yml)
 
-**Streamlit · Python · Sensor simulator · MQTT**
+**GitHub Pages · JavaScript · Sensor simulator · MQTT**
 
 Signal → Validation → Hazard rule → Simulated alert → Event log
 
