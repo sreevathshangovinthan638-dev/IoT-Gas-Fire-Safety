@@ -9,7 +9,7 @@
 
 Signal → Validation → Hazard rule → Simulated alert → Event log
 
-[![Open the demo from the local preview](app/preview.png)](https://sreevathshangovinthan638-dev.github.io/IoT-Gas-Fire-Safety/)
+[![Open the demo from the local preview](docs/desktop.png)](https://sreevathshangovinthan638-dev.github.io/IoT-Gas-Fire-Safety/)
 
 <details>
 <summary>Try the workflow</summary>
@@ -20,6 +20,6 @@ Use fictional data only. Rule-based simulation only. No hardware validation.
 
 </details>
 
-[Mobile preview](app/mobile.png) · [Test scope](PROJECT_STATUS.md) · [Deployment](DEPLOYMENT.md) · [Rebuild from scratch](MASTER_IMPLEMENTATION.md)
+[Mobile preview](docs/mobile.png) · [Test scope](PROJECT_STATUS.md) · [Deployment](DEPLOYMENT.md) · [Rebuild from scratch](MASTER_IMPLEMENTATION.md)
 
 [Explore all eight projects](PROJECT_DIRECTORY.md)

@@ -2,9 +2,10 @@
 <style>
 *{box-sizing:border-box}body{background:#f1f5f2;color:#17342f;font:16px/1.55 system-ui;margin:auto;max-width:1120px;padding:24px}h1,h2,p{margin:0 0 12px}header{background:#113d38;color:white;padding:28px;border-radius:20px;margin-bottom:20px}h1{font:normal clamp(32px,5vw,58px) Georgia}small{letter-spacing:.1em;color:#aeead4;font-weight:bold}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(335px,100%),1fr));gap:18px}section,article{min-width:0;background:white;padding:22px;border:1px solid #dce3de;border-radius:18px}article{margin-top:18px}label{display:block;margin:12px 0}input,select,textarea,button,a{accent-color:#126355;font:inherit}button,a{display:inline-block;background:#126355;color:white;border:0;border-radius:9px;padding:10px 15px;margin:6px 4px 6px 0;cursor:pointer}input:not([type=checkbox]),select,textarea{width:100%;padding:6px;background:#f2f7f5;border:1px solid #c3d6d1;border-radius:6px}output{float:right;font-weight:bold}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;padding:8px;border-bottom:1px solid #dee9e3;white-space:nowrap}summary{cursor:pointer;color:#135845;font-weight:bold}#state{font:34px Georgia;color:#126355;padding:12px 0}#state.warn{color:#a63719}canvas{width:100%}[hidden]{display:none}pre{white-space:pre-wrap;overflow-wrap:anywhere}button.secondary{background:#e9efec;color:#16584c}
 </style>
-<header><small>PUBLIC DEMO &nbsp; / &nbsp; BROWSER SESSION</small><h1>Safety monitor</h1>Software simulation only. Fictional thresholds. No physical outputs, certified protection or emergency dispatch.</header>
+<link rel="stylesheet" href="design.css">
+<header><small>SIMULATION &nbsp; / &nbsp; LOCAL ONLY</small><h1>Safety monitor</h1>Software simulation only. Fictional thresholds. No physical outputs, certified protection or emergency dispatch.</header>
 <main><section id="controls"><h2>Simulated readings</h2><label>Ventilation<select id="control"><option>Auto</option><option>On</option><option>Off</option></select></label><label><input type="checkbox" id="broken"> Simulate sensor failure</label><label>Temperature °C<output for="temperature"></output><input id="temperature" type="range" min="0" max="100" value="28"></label><label>Gas signal · arbitrary units<output for="gas"></output><input id="gas" type="range" min="0" max="100" value="25"></label><label><input id="flame" type="checkbox"> Simulated flame</label><button id="record">Record reading</button></section>
-<section aria-live="polite"><h2>Result</h2><div id="state"></div><div id="details"></div></section></main>
+<section aria-live="polite"><h2>Monitor status</h2><div id="state"></div><div id="details"></div></section></main>
 <article><h2>Event history</h2><p id="count"></p><label><input type="checkbox" id="filter"> Show flagged events only</label><div id="rows"></div><a id="download" download="events.json">Download report</a><button class="secondary" id="clear">Clear demo history</button><div id="summary"></div></article>
 <script>
 const $=id=>document.getElementById(id),val=id=>$(id).value,num=id=>Number(val(id)),checked=id=>$(id).checked;
@@ -58,7 +59,16 @@ function update(){
  const r=evaluate();$('record').disabled=!r;
  if(!r)return result('Enter nonnegative rainfall',true,{});
  result(r.alert?'Simulation alert · '+r.status:r.status,r.alert,r);
- if(r.buzzer&&window.AudioContext){
+ if(!checked('broken')){
+   const indicators=farm?[['Forecast',r.forecast,50],['Target',r.target,50]]:[['Temperature °C',r.temperature,100],['Gas signal',r.gas,100]];
+   const block=document.createElement('div');block.className='levels';
+   for(const [title,value,max] of indicators){
+     const label=document.createElement('label');label.textContent=title+' · '+value;
+     const meter=document.createElement('progress');meter.max=max;meter.value=value;label.append(meter);block.append(label);
+   }
+   $('details').prepend(block);
+  }
+  if(r.buzzer&&window.AudioContext){
   audio??=new AudioContext();let osc=audio.createOscillator(),gain=audio.createGain();
   osc.frequency.value=660;gain.gain.value=.08;osc.connect(gain).connect(audio.destination);osc.start();osc.stop(audio.currentTime+.3)
  }
